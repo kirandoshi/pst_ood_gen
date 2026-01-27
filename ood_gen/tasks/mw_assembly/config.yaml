@@ -1,0 +1,37 @@
+task: ASSEMBLY
+experiment_id: ASSEMBLY_20240911_180721
+mlp:
+  input_dim: 14
+  output_dim: 4
+  hidden_dim: 512
+  num_layers: 5
+  dropout_prob: 0.05
+general:
+  seed: 1
+  n_epochs: 600
+  batch_size: 512
+  checkpoint_load_frequency: 100
+model_optimizer:
+  lr: 1e-3
+  weight_decay: 1e-5
+lr_scheduler:
+  step_size: 20
+dataset:
+  seed: 0
+  dataset_id: '20240911_175824'
+  fixed_goal: [0.1, 0.8, 0.05]
+  n_training_episodes: 100
+  n_validation_episodes: 100
+  n_validation_episodes_no_trajectories: 0
+  n_test_episodes: 150
+  in_dist_interval: [[-0.03, 0.03], [0.52, 0.58], [0.02, 0.02],
+                      [0.1, 0.1], [0.8, 0.8], [0.05, 0.05]]
+  out_dist_interval: [[-0.42, 0.39], [0.4, 0.7], [0.02, 0.02],  # Object position
+                      [0.1, 0.1], [0.8, 0.8], [0.05, 0.05]]
+  n_selected_ood_episodes_eval: 75
+  ee_pose_used: True
+  ee_centric_frame: False
+  clipped_static_point_vector: False
+  clipped_region: 
+  load_obs_norm_stats: True
+  load_action_norm_stats: True

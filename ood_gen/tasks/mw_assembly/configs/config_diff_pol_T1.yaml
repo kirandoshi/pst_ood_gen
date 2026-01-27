@@ -1,0 +1,86 @@
+task: ASSEMBLY
+model_type: DIFFUSION_TRANSFORMER
+# experiment_id: ASSEMBLY_20250114_160102 
+model:
+  input_dim: 5
+  output_dim: 5
+  cond_dim: 18
+  obs_dim: 18
+  action_dim: 5
+  n_obs_steps: 2
+  n_action_steps: 8
+  num_inference_steps: 100
+  n_layer: 8
+  n_head: 4
+  n_emb: 256
+  p_drop_emb: 0.0
+  p_drop_attn: 0.3
+  causal_attn: True
+  time_as_cond: True
+  obs_as_cond: True
+  n_cond_layers: 0
+  horizon: 10
+  pred_action_steps_only: False
+  gradient_accumulate_every: 1
+general:
+  seed: 11
+  n_epochs: 1800
+  batch_size: 256
+  checkpoint_load_frequency: 200
+  additonal_evaluation_frequency: 50
+  dataloader_num_workers: 24
+model_optimizer:
+  name: 'AdamW'
+  betas: [0.9, 0.95]
+  lr: 0.0001
+  weight_decay: 0.001
+dataset:
+  seed: 0
+  dataset_id: '20250218_103503'
+  fixed_goal: [0.1, 0.8, 0.05]
+  n_training_episodes: 200
+  n_validation_episodes: 100
+  n_validation_episodes_no_trajectories: 0
+  n_test_episodes: 450
+  in_dist_interval: [[-0.15, 0.15], [0.43, 0.67], [0.02, 0.02],
+                      [0.0, 6.28319],
+                      [0.1, 0.1], [0.8, 0.8], [0.05, 0.05]]
+  out_dist_interval: [[-0.465, 0.465], [0.38, 0.72], [0.02, 0.02],  # Object position
+                      [0.0, 6.28319],
+                      [0.1, 0.1], [0.8, 0.8], [0.05, 0.05]]
+  object_angle_idx_slice: [3, 4]
+  goal_idx_slice: [4, 7]
+  ee_orientation_fixed_in_env: False
+  n_selected_ood_episodes_eval: 450
+  ee_pose_used: True
+  ee_orientation_used: True
+  ee_centric_frame: True
+  clipped_static_point_vector: False
+  clipped_region:
+  clipped_dims:
+  load_obs_norm_stats: False
+  load_action_norm_stats: False
+  normalisation_mode: 'limits'
+  fit_normaliser_at_runtime: True
+  horizon: 10
+  pad_after: 7
+  pad_before: 1
+  max_train_episodes: # Keep none for all
+noise_scheduler:
+  num_train_timesteps: 100
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: squaredcos_cap_v2
+  variance_type: fixed_small # Yilun's paper uses fixed_small_log instead, but easy to cause Nan
+  clip_sample: True # required when predict_epsilon=False
+  prediction_type: epsilon # or sample
+ema:
+  update_after_step: 0
+  inv_gamma: 1.0
+  power: 0.75
+  min_value: 0.0
+  max_value: 0.9999
+lr_scheduler:
+  name: cosine
+  lr_warmup_steps: 1000
+  

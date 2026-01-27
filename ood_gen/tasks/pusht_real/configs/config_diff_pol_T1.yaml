@@ -1,0 +1,78 @@
+task: PUSH_T_REAL
+model_type: DIFFUSION_TRANSFORMER
+model:
+  input_dim: 8
+  output_dim: 8
+  cond_dim: 22
+  obs_dim: 22
+  action_dim: 8
+  n_obs_steps: 2
+  n_action_steps: 6
+  num_inference_steps: 100
+  n_layer: 8
+  n_head: 4
+  n_emb: 512
+  p_drop_emb: 0.0
+  p_drop_attn: 0.1
+  causal_attn: True
+  time_as_cond: True
+  obs_as_cond: True
+  n_cond_layers: 0
+  horizon: 16
+  pred_action_steps_only: False
+  gradient_accumulate_every: 1
+general:
+  seed: 1
+  n_epochs: 1750
+  batch_size: 256
+  checkpoint_load_frequency: 300
+  additonal_evaluation_frequency: 50
+  dataloader_num_workers: 1
+model_optimizer:
+  name: 'AdamW'
+  betas: [0.9, 0.999]
+  lr: 0.0001
+  weight_decay: 0.001
+dataset:
+    seed: 0
+    dataset_id: '20251127_114154'
+    n_training_episodes: 200
+    max_train_episodes: 
+    n_validation_episodes: 25
+    n_validation_episodes_no_trajectories: 0
+    n_test_episodes: 0
+    in_dist_interval: [[0.31, 0.61], [-0.15, 0.15], [0.0, 0.2]]
+    out_dist_interval: 
+    ee_centric_frame: True
+    clipped_static_point_vector: False
+    clipped_region:
+    load_obs_norm_stats: True
+    load_action_norm_stats: True
+    normalisation_mode: 'limits'
+    fit_normaliser_at_runtime: False
+    fit_per_trajectory_normaliser: True
+    pre_compute_transformed_data: True
+    horizon: 16
+    pad_after: 7
+    pad_before: 1
+lr_scheduler:
+  name: cosine
+  lr_warmup_steps: 1000
+ema:
+  update_after_step: 0
+  inv_gamma: 1.0
+  power: 0.75
+  min_value: 0.0
+  max_value: 0.9999
+noise_scheduler:
+  type: DDIM
+  num_train_timesteps: 100
+  beta_start: 0.0001
+  beta_end: 0.02
+  # beta_schedule is important
+  # this is the best we found
+  beta_schedule: squaredcos_cap_v2
+  clip_sample: True
+  set_alpha_to_one: True
+  steps_offset: 0
+  prediction_type: epsilon # or sample

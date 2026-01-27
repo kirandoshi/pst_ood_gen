@@ -1,0 +1,75 @@
+task: PICK_PLACE
+model_type: DIFFUSION_TRANSFORMER
+# experiment_id: PICK_PLACE_20240902_174319
+model:
+  input_dim: 4
+  output_dim: 4
+  cond_dim: 14
+  obs_dim: 14
+  action_dim: 4
+  n_obs_steps: 2
+  n_action_steps: 8
+  num_inference_steps: 100
+  n_layer: 8
+  n_head: 4
+  n_emb: 256
+  p_drop_emb: 0.0
+  p_drop_attn: 0.3
+  causal_attn: True
+  time_as_cond: True
+  obs_as_cond: True
+  n_cond_layers: 0
+  horizon: 10
+  pred_action_steps_only: False
+  gradient_accumulate_every: 1
+general:
+  seed: 11
+  n_epochs: 5010
+  batch_size: 256
+  checkpoint_load_frequency: 100
+  additonal_evaluation_frequency: 50
+  dataloader_num_workers: 10
+model_optimizer:
+  name: 'AdamW'
+  betas: [0.9, 0.95]
+  lr: 0.0001
+  weight_decay: 0.001
+dataset:
+  seed: 0
+  dataset_id: '20250113_184531'
+  n_selected_ood_episodes_eval: 450
+  fixed_goal: [0.0, 0.55, 0.2]
+  in_dist_interval: [[-0.15, 0.15], [0.48, 0.62], [0.02, 0.02],
+                      [0., 0.], [0.55, 0.55], [0.2, 0.2]]
+  out_dist_interval: [[-0.465, 0.465], [0.4, 0.7], [0.02, 0.02],  # Object position
+                      [0., 0.], [0.55, 0.55], [0.2, 0.2]]
+  ee_pose_used: True
+  ee_centric_frame: True
+  clipped_static_point_vector: True
+  clipped_region: 0.1
+  load_obs_norm_stats: False
+  load_action_norm_stats: False
+  normalisation_mode: 'limits'
+  fit_normaliser_at_runtime: True
+  horizon: 10
+  pad_after: 7
+  pad_before: 1
+  max_train_episodes: # Keep none for all
+noise_scheduler:
+  num_train_timesteps: 100
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: squaredcos_cap_v2
+  variance_type: fixed_small # Yilun's paper uses fixed_small_log instead, but easy to cause Nan
+  clip_sample: True # required when predict_epsilon=False
+  prediction_type: epsilon # or sample
+ema:
+  update_after_step: 0
+  inv_gamma: 1.0
+  power: 0.75
+  min_value: 0.0
+  max_value: 0.9999
+lr_scheduler:
+  name: cosine
+  lr_warmup_steps: 1000
+  

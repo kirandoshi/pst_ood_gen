@@ -1,0 +1,32 @@
+task: PICK_PLACE
+model_type: MLP
+model:
+  input_dim: 11
+  output_dim: 4
+  hidden_dim: 512
+  num_layers: 5
+  dropout_prob: 0.05
+general:
+  seed: 1
+  n_epochs: 600
+  batch_size: 512
+  checkpoint_load_frequency: 100
+model_optimizer:
+  lr: 1e-3
+  weight_decay: 1e-5
+lr_scheduler:
+  step_size: 20
+dataset:
+  seed: 0
+  dataset_id: '20240908_214802'
+  fixed_goal: [0.0, 0.55, 0.2]
+  in_dist_interval: [[-0.15, 0.15], [0.48, 0.62], [0.02, 0.02],
+                      [0., 0.], [0.55, 0.55], [0.2, 0.2]]
+  out_dist_interval: [[-0.465, 0.465], [0.4, 0.7], [0.02, 0.02],  # Object position
+                      [0., 0.], [0.55, 0.55], [0.2, 0.2]]
+  n_selected_ood_episodes_eval: 450
+  ee_pose_used: False
+  ee_centric_frame: True
+  clipped_static_point_vector: False
+  clipped_region: 
+  

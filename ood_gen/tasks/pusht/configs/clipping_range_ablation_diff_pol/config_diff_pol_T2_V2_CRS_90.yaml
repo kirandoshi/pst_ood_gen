@@ -1,0 +1,80 @@
+task: PUSH_T
+model_type: DIFFUSION_TRANSFORMER
+# experiment_id: PUSH_T_20241207_025034
+model:
+  input_dim: 2
+  output_dim: 2
+  cond_dim: 7
+  obs_dim: 7
+  action_dim: 2
+  n_obs_steps: 2
+  n_action_steps: 8
+  num_inference_steps: 100
+  n_layer: 8
+  n_head: 4
+  n_emb: 256
+  p_drop_emb: 0.0
+  p_drop_attn: 0.01
+  causal_attn: True
+  time_as_cond: True
+  obs_as_cond: True
+  n_cond_layers: 0
+  horizon: 16
+  pred_action_steps_only: False
+  gradient_accumulate_every: 1
+general:
+  seed: 11
+  n_epochs: 5010
+  batch_size: 256
+  checkpoint_load_frequency: 500
+  additonal_evaluation_frequency: 50
+  dataloader_num_workers: 32
+model_optimizer:
+  name: 'AdamW'
+  betas: [0.9, 0.95]
+  lr: 0.0001
+  weight_decay: 0.001
+dataset:
+    seed: 0
+    dataset_id: '20250129_153849'
+    n_training_episodes: 200
+    max_train_episodes: 
+    n_validation_episodes: 20
+    n_validation_episodes_no_expert: 80
+    n_test_episodes: 400
+    n_ood_datasets: 1
+    in_dist_interval: [32, 180]
+    out_dist_interval: [180, 534]
+    delta_action: True
+    ee_pose_used: True
+    ee_centric_frame: True
+    clipped_static_point_vector: True
+    clipped_region: 90
+    load_obs_norm_stats: False
+    load_action_norm_stats: False
+    # action_norm_min: [-200., -200.]
+    # action_norm_max: [200., 200.]
+    normalisation_mode: 'limits'
+    fit_normaliser_at_runtime: True
+    static_point_is_origin: 
+    window_size_check_value: 1280
+    horizon: 16
+    pad_after: 7
+    pad_before: 1
+lr_scheduler:
+  name: cosine
+  lr_warmup_steps: 1000
+ema:
+  update_after_step: 0
+  inv_gamma: 1.0
+  power: 0.75
+  min_value: 0.0
+  max_value: 0.9999
+noise_scheduler:
+  num_train_timesteps: 100
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: squaredcos_cap_v2
+  variance_type: fixed_small # Yilun's paper uses fixed_small_log instead, but easy to cause Nan
+  clip_sample: True # required when predict_epsilon=False
+  prediction_type: epsilon # or sample

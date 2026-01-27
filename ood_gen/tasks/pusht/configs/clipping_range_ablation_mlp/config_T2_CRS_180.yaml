@@ -1,0 +1,37 @@
+task: PUSH_T
+model_type: MLP
+# experiment_id: PUSH_T_20240925_152913
+model:
+  input_dim: 5
+  hidden_dim: 512
+  num_layers: 5
+  dropout_prob: 0.05
+general:
+  seed: 1111
+  n_epochs: 1200
+  batch_size: 1024
+  checkpoint_load_frequency: 120
+model_optimizer:
+  lr: 1e-3
+  weight_decay: 1e-5
+dataset:
+    seed: 0
+    dataset_id: '20250225_180227'
+    n_training_episodes: 200
+    n_validation_episodes: 20
+    n_validation_episodes_no_expert: 80
+    n_test_episodes: 400
+    window_size_check_value: 1280
+    n_ood_datasets: 1
+    in_dist_interval: [32, 180]
+    out_dist_interval: [180, 534]
+    delta_action: True
+    ee_pose_used: False
+    ee_centric_frame: True
+    clipped_static_point_vector: True
+    clipped_region: 180
+    load_obs_norm_stats: True
+    load_action_norm_stats: True
+    static_point_is_origin:
+lr_scheduler:
+  step_size: 20
